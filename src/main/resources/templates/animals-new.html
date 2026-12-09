@@ -23,7 +23,7 @@
   ║  6. Add POST /animals → create + redirect                        ║                                            ║
   ╚══════════════════════════════════════════════════════════════════╝
 -->
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,9 +46,9 @@
 
   <!-- Navigation — same on every page -->
   <nav>
-    <a href="/">Home</a>
-    <a href="/animals">All animals</a>
-    <a href="/animals/new">Add animal</a>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/animals}">All animals</a>
+    <a th:href="@{/animals/new}">Add animal</a>
   </nav>
 
   <main>
@@ -59,13 +59,13 @@
             add th:object="${form}" to <form>
             replace name="..." on each input with th:field="*{fieldName}"
     -->
-    <form action="/animals" method="post">
+    <form th:action="@{/animals}" th:object="${form}" method="post">
 
       <label for="name">Name</label>
-      <input id="name" name="name" type="text" required placeholder="e.g. Milo">
+      <input th:field="*{name}" type="text" required placeholder="e.g. Milo">
 
       <label for="type">Type</label>
-      <select id="type" name="type">
+      <select th:field="*{type}">
         <option value="">— choose —</option>
         <option value="CAT">Cat</option>
         <option value="DOG">Dog</option>
@@ -73,23 +73,22 @@
       </select>
 
       <label for="breed">Breed</label>
-      <input id="breed" name="breed" type="text" placeholder="e.g. Siamese">
+      <input th:field="*{breed}" type="text" placeholder="e.g. Siamese">
 
       <label for="age">Age (years)</label>
-      <input id="age" name="age" type="number" min="0" placeholder="e.g. 3">
+      <input th:field="*{age}" type="number" min="0" placeholder="e.g. 3">
 
       <label for="description">Description</label>
-      <textarea id="description" name="description" rows="3"
+      <textarea th:field="*{description}" rows="3"
                 placeholder="A short description of the animal's personality"></textarea>
 
-                  <label for="imageUrl">Image filename</label>
-                  <input id="imageUrl" name="imageUrl" type="text"
-                    placeholder="luna.jpg">
+      <label for="imageUrl">Image filename</label>
+      <input th:field="*{imageUrl}" type="text" placeholder="luna.jpg">
 
       <button type="submit">Add animal</button>
     </form>
 
-    <a href="/animals" class="back-link">← Back to list</a>
+    <a th:href="@{/animals}" class="back-link">← Back to list</a>
   </main>
 
 </body>

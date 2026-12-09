@@ -17,7 +17,7 @@
   ║  4. Confirm / loads in the browser and links navigate correctly  ║
   ╚══════════════════════════════════════════════════════════════════╝
 -->
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,16 +37,16 @@
 
   <!-- Navigation — same on every page -->
   <nav>
-    <a href="/">Home</a>
-    <a href="/animals">All animals</a>
-    <a href="/animals/new">Add animal</a>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/animals}">All animals</a>
+    <a th:href="@{/animals/new}">Add animal</a>
   </nav>
 
   <main>
     <h1>Welcome to the Shelter</h1>
     <p>We care for cats, dogs, and other animals looking for a loving home.</p>
     <p>Browse our available animals or register a new arrival.</p>
-    <a href="/animals" class="cta">See all animals</a>
+    <a th:href="@{/animals}" class="cta">See all animals</a>
   </main>
 
 </body>
